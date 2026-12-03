@@ -94,6 +94,12 @@ body{
 }
 .seal::after{content:'';position:absolute;inset:6px;border-radius:50%;border:1.5px solid rgba(245,240,228,.45)}
 .envelope.open .seal{transform:translate(-50%,-50%) scale(1.25);opacity:0}
+.env-photo{position:relative;width:min(320px,78vw);border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 30px 50px rgba(0,0,0,.45);border:1px solid rgba(245,240,228,.25);animation:floaty 5s ease-in-out infinite}
+.env-photo img{display:block;width:100%;height:auto}
+.env-photo.open{animation:none;transform:scale(1.06);transition:transform .6s ease}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.seal-pulse{position:absolute;left:50%;top:46.5%;width:88px;height:88px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(245,240,228,.8);animation:sealpulse 2s infinite;pointer-events:none}
+@keyframes sealpulse{0%{box-shadow:0 0 0 0 rgba(245,240,228,.35)}100%{box-shadow:0 0 0 18px rgba(245,240,228,0)}}
 .env-hint{margin-top:30px;color:var(--cream-2);font-size:.95rem;display:flex;align-items:center;gap:8px;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:.65}50%{opacity:1}}
 .env-names-small{margin-top:8px;color:rgba(245,240,228,.55);font-size:.82rem}
@@ -233,16 +239,9 @@ footer .credit b{color:var(--olive)}
 <div id="envelope-screen">
   <div class="env-to">بسم الله الرحمن الرحيم</div>
   <div class="env-title">وصلتك دعوة فرح 🤍</div>
-  <div class="envelope" id="envelope" role="button" aria-label="افتح الدعوة">
-    <div class="env-back"></div>
-    <div class="env-letter">
-      <div class="l-verse">﴿ وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</div>
-      <div class="l-names">سيد &nbsp;&amp;&nbsp; سارة</div>
-      <div class="l-date">الجمعة ١١ ديسمبر ٢٠٢٦</div>
-    </div>
-    <div class="env-pocket"></div>
-    <div class="env-flap"></div>
-    <div class="seal">س · س</div>
+  <div class="env-photo" id="envelope" role="button" aria-label="افتح الدعوة">
+    <img src="envelope.jpg" alt="ظرف دعوة زفاف سيد وسارة">
+    <span class="seal-pulse"></span>
   </div>
   <div class="env-hint"><span>👆</span> اضغط على الظرف لفتح الدعوة</div>
   <div class="env-names-small">دعوة زفاف سيد وسارة</div>
